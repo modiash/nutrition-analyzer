@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thali Score — Smart Nutrition Analyzer for Mess Food</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.47.0/iconfont/tabler-icons.min.css">
+
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<canvas id="bg-particles"></canvas>
+
+<div id="namegate-overlay" class="namegate-overlay"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Nutrition bioengineering · Hostel &amp; mess food</span>
+      <h1 class="hero-title">Know what's actually<br/>on your <span>thali</span>.</h1>
+      <p class="hero-sub hero-title">Log what you eat in the mess, and see your calories, protein, iron and fiber against targets calculated from your own body stats — with affordable, mess-friendly fixes.</p>
+    </div>
+    <div class="hero-plate-wrap">
+      <svg class="hero-plate" width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Illustration of a compartmented steel thali">
+        <circle cx="110" cy="110" r="104" fill="#1c2226" stroke="#6FE3C4" stroke-width="1.5" opacity="0.6"/>
+        <circle cx="110" cy="110" r="86" fill="#14181A"/>
+        <circle cx="110" cy="60" r="24" fill="#6FE3C4" opacity="0.75"/>
+        <circle cx="66" cy="112" r="20" fill="#F0A93E" opacity="0.75"/>
+        <circle cx="154" cy="112" r="20" fill="#E24B4A" opacity="0.75"/>
+        <circle cx="88" cy="156" r="17" fill="#6FE3C4" opacity="0.4"/>
+        <circle cx="132" cy="156" r="17" fill="#F0A93E" opacity="0.5"/>
+      </svg>
+      <span class="hero-steam" style="left:96px; animation-delay:0s;"></span>
+      <span class="hero-steam" style="left:112px; animation-delay:0.6s;"></span>
+      <span class="hero-steam" style="left:128px; animation-delay:1.2s;"></span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-panel="profile"><i class="ti ti-user-circle"></i> Profile</button>
+    <button class="tab-btn" data-panel="log"><i class="ti ti-search"></i> Log food</button>
+    <button class="tab-btn" data-panel="dashboard"><i class="ti ti-chart-bar"></i> Dashboard</button>
+    <button class="tab-btn" data-panel="track"><i class="ti ti-history"></i> Track</button>
+    <button class="tab-btn" data-panel="water"><i class="ti ti-droplet"></i> Water</button>
+    <button class="tab-btn" data-panel="chat"><i class="ti ti-message-circle"></i> Ask bot</button>
+  </nav>
+
+  <section id="panel-profile" class="panel active"></section>
+  <section id="panel-log" class="panel"></section>
+  <section id="panel-dashboard" class="panel"></section>
+  <section id="panel-track" class="panel"></section>
+  <section id="panel-water" class="panel"></section>
+  <section id="panel-chat" class="panel"></section>
+
+</main>
+
+<script src="js/data/foodDatabase.js"></script>
+<script src="js/services/storageService.js"></script>
+<script src="js/services/profileService.js"></script>
+<script src="js/services/scoringService.js"></script>
+<script src="js/services/chatbotService.js"></script>
+<script src="js/services/geminiChatService.js"></script>
+<script src="js/services/geminiVisionService.js"></script>
+<script src="js/ui/particles.js"></script>
+<script src="js/ui/animations.js"></script>
+<script src="js/ui/nameGate.js"></script>
+<script src="js/ui/profileForm.js"></script>
+<script src="js/ui/mealBuilder.js"></script>
+<script src="js/ui/dashboard.js"></script>
+<script src="js/ui/chatWidget.js"></script>
+<script src="js/ui/waterTracker.js"></script>
+<script src="js/ui/historyTracker.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

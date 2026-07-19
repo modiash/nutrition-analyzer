@@ -1,0 +1,9 @@
+{
+  "name": "thali-score",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart nutrition analyzer for Indian hostel/mess food",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,149 @@
+@keyframes heroSteamRise {
+  0% { transform: translateY(0) scaleY(1); opacity: 0.5; }
+  50% { transform: translateY(-14px) scaleY(1.15); opacity: 0.8; }
+  100% { transform: translateY(-28px) scaleY(1); opacity: 0; }
+}
+
+@keyframes heroTitleIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes plateSpinIn {
+  from { opacity: 0; transform: rotate(-8deg) scale(0.85); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+@keyframes compartmentPop {
+  from { opacity: 0; transform: scale(0.82) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fillRise { from { height: 0%; } }
+
+@keyframes tabReveal {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseOnce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+
+@keyframes chipIn {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes eyebrowGlow {
+  0%, 100% { box-shadow: 0 0 0px rgba(111,227,196,0); }
+  50% { box-shadow: 0 0 14px rgba(111,227,196,0.3); }
+}
+
+@keyframes sheen {
+  0% { left: -40%; }
+  60% { left: 130%; }
+  100% { left: 130%; }
+}
+
+@keyframes waveMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.33%); }
+}
+
+.eyebrow { animation: eyebrowGlow 2.6s ease-in-out infinite; }
+.hero-title { animation: heroTitleIn 0.7s ease both; }
+.hero-sub { animation: heroTitleIn 0.7s ease 0.1s both; }
+.hero-plate { animation: plateSpinIn 0.8s cubic-bezier(.2,.8,.2,1) both; }
+
+.compartment { animation: compartmentPop 0.4s cubic-bezier(.2,.8,.2,1) both; }
+.compartment-fill { animation: fillRise 0.6s ease-out both; }
+
+.tab-reveal { animation: tabReveal 0.4s ease both; }
+
+.pulse-once { animation: pulseOnce 0.5s ease; }
+
+.sug-chip { animation: chipIn 0.3s ease both; }
+
+.score-block::before,
+.profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -40%; width: 25%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.06), transparent);
+  animation: sheen 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.score-ring-fg { transition: stroke-dashoffset 0.9s cubic-bezier(.2,.8,.2,1); }
+.bowl-fill { transition: height 0.7s cubic-bezier(.2,.8,.2,1); }
+.water-fill { transition: height 0.6s cubic-bezier(.2,.8,.2,1); }
+.history-bar-fill { transition: width 0.7s cubic-bezier(.2,.8,.2,1); }
+
+/* ---------- Celebrations ---------- */
+
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(var(--fall-dist, 260px)) rotate(var(--spin, 260deg)); opacity: 0; }
+}
+
+@keyframes celebGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(111,227,196,0); }
+  50% { box-shadow: 0 0 46px rgba(111,227,196,0.5), 0 0 90px rgba(240,169,62,0.2); }
+}
+
+@keyframes celebRingBurst {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes celebBadgeIn {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes namegateIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.celebrate-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+.celeb-glow-target {
+  animation: celebGlowPulse 1.6s ease-in-out 2;
+  border-radius: var(--radius-lg);
+}
+
+.celeb-ring {
+  position: absolute;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: celebRingBurst 0.9s ease-out forwards;
+}
+
+.celeb-badge {
+  animation: celebBadgeIn 0.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.namegate-card { animation: namegateIn 0.45s cubic-bezier(.2,.8,.2,1) both; }
+
