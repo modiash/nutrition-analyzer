@@ -101,7 +101,7 @@ If the AI is unreachable (network issue, quota, misconfiguration), both features
 
 ```bash
 # clone the repo
-git clone https://github.com/<your-username>/thali-score.git
+git clone https://github.com/modiash/nutrition-analyzer
 cd thali-score
 
 # install dependencies (for the serverless functions)
